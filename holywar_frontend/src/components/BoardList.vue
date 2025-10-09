@@ -39,7 +39,7 @@ onMounted(async () => {
 
     <ul v-else class="board-list">
       <li v-for="board in boards" :key="board.board_name" class="board-item">
-        <a :href="`/boards/${board.board_name}/`">/{{ board.board_name }}/</a>
+        <router-link :to="`/boards/${board.board_name}`">/{{ board.board_name }}/</router-link>
       </li>
     </ul>
   </div>

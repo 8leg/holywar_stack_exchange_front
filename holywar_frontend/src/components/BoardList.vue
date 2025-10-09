@@ -12,7 +12,7 @@ const error = ref(null);
 onMounted(async () => {
   try {
     // Make a GET request to your backend API endpoint.
-    const response = await axios.get('http://127.0.0.1:8000/boards/');
+    const response = await axios.get('http://localhost:8000/boards/');
 
     // Update our 'boards' variable with the data from the response.
     // The backend JSON is { "boards": [{"board_name": "Technology"}, ...] }

@@ -23,12 +23,12 @@ const fetchThreads = async () => {
   threads.value = []; // Clear old threads while loading new ones
 
   try {
-    const url = `http://127.0.0.1:8000/boards/${name}/${page}`;
+    const url = `http://localhost:8000/boards/${name}/${page}/`;
     const response = await axios.get(url);
     threads.value = response.data;
   } catch (err) {
     console.error('Failed to fetch threads:', err);
-    error.value = `Could not load threads for /${name}/. The board might not exist or the server is down.`;
+    error.value = `Could not load threads for /${name}/${page}. The board might not exist or the server is down.`;
   }
 };
 
@@ -66,11 +66,11 @@ const formatDate = (timestamp) => {
         <router-link
           v-for="i in 5"
           :key="i"
-          :to="`/boards/${boardName}/${currentPage + i - 1}`"
+          :to="`/boards/${boardName}/${currentPage + i - 2}`"
           class="page-link"
           active-class="active-link"
         >
-          {{ currentPage + i - 1 }}
+          {{ currentPage + i - 2 }}
         </router-link>
       </nav>
     </div>
